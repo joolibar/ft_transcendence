@@ -19,14 +19,14 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { name: 'Miga' })).toBeInTheDocument();
-    expect(screen.getByRole('status')).toHaveTextContent('Checking API…');
+    expect(screen.getByRole('status')).toHaveTextContent('Comprobando el API…');
   });
 
   it('shows the API and database state when the health check succeeds', async () => {
     const fetchSpy = mockFetch(jsonResponse({ status: 'ok', database: 'up', uptimeSeconds: 3 }));
     render(<App />);
 
-    expect(await screen.findByText('API ok · database up')).toBeInTheDocument();
+    expect(await screen.findByText('API ok · base de datos up')).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/api/health');
   });
 
@@ -34,20 +34,20 @@ describe('App', () => {
     mockFetch(jsonResponse({ message: 'Bad gateway' }, 502));
     render(<App />);
 
-    expect(await screen.findByText('API unreachable')).toBeInTheDocument();
+    expect(await screen.findByText('No se puede conectar con el API')).toBeInTheDocument();
   });
 
   it('shows an error when the response does not match the expected shape', async () => {
     mockFetch(jsonResponse({ unexpected: true }));
     render(<App />);
 
-    expect(await screen.findByText('API unreachable')).toBeInTheDocument();
+    expect(await screen.findByText('No se puede conectar con el API')).toBeInTheDocument();
   });
 
   it('shows an error when the API cannot be reached', async () => {
     mockFetch(new TypeError('Failed to fetch'));
     render(<App />);
 
-    expect(await screen.findByText('API unreachable')).toBeInTheDocument();
+    expect(await screen.findByText('No se puede conectar con el API')).toBeInTheDocument();
   });
 });

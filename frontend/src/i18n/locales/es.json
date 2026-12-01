@@ -1,0 +1,17 @@
+{
+  "app": {
+    "tagline": "Guarda, valora y elige sitios para comer y beber con tus amistades.",
+    "apiChecking": "Comprobando el API…",
+    "apiUnreachable": "No se puede conectar con el API",
+    "apiStatus": "API {{status}} · base de datos {{database}}",
+    "welcome_neutral": "Te damos la bienvenida",
+    "welcome_masculine": "Bienvenido",
+    "welcome_feminine": "Bienvenida"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "ca": "Català",
+    "en": "English"
+  }
+}
