@@ -75,10 +75,11 @@ describe('translation resources', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('Storage unavailable');
     });
-	expect(() => {
-  	syncDocumentLanguage('en');
-	}).not.toThrow();
-	expect(document.documentElement.lang).toBe('en');
+
+    expect(() => {
+      syncDocumentLanguage('en');
+    }).not.toThrow();
+    expect(document.documentElement.lang).toBe('en');
   });
 
   it('loads the initialized i18n instance', () => {
