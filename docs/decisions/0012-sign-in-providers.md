@@ -2,6 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-04
+- **Updated:** 2026-12-01: Sign in with Apple is discarded, not postponed.
 
 ## Context
 
@@ -18,7 +19,7 @@ Apple requires Sign in with Apple only from iOS apps that offer another social s
 
 - **At launch, Miga offers Google and email with password.** Google covers the OAuth 2.0 module.
 - **No 42 intranet.** It does not fit the product's users.
-- **Sign in with Apple waits** until Miga has a public domain and an iOS app. It is kept as a backlog issue with no phase.
+- **No Sign in with Apple.** Miga is a web app, Apple cannot be shown on `localhost` and it needs a paid developer account and a public domain. The team discarded it on 2026-12-01; it is not in the backlog.
 - **Google works on `localhost` under two conditions**, which the setup guide explains when the feature is built:
   - The app is published in Google Cloud ("In production", not "Testing"), so any Google account can sign in, not only the test users we add. We ask only for the `openid`, `email` and `profile` scopes, which Google does not review.
   - Miga is opened at `https://localhost:8443`, the redirect address registered in Google Cloud.
@@ -27,4 +28,4 @@ Apple requires Sign in with Apple only from iOS apps that offer another social s
 
 - The evaluation shows a sign-in that works on the evaluator's machine, with no domain and no cost.
 - One provider is less work in phase 3: one flow, one set of keys in `.env` and one kind of linked account.
-- Adding Apple later reuses the same flow and the account linking. It will need a domain, the Apple Developer account and handling of relay emails and a missing name.
+- If Miga ever has an iOS app with social sign-in, Apple requires Sign in with Apple there. That would be a new decision, in a new ADR: the Google flow and the account linking could be reused, and it would need a domain, the Apple Developer account and handling of relay emails and a missing name.
