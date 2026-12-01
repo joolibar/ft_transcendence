@@ -41,6 +41,7 @@ Target: branch `develop`.
 - ✅ Require a pull request before merging
   - Required approvals: **1.** Every PR needs a teammate with write access; GitHub does not let authors approve their own PRs. Until the first development sprint it was 0, because the PRs were setup and documentation from the PO and nobody else could review them yet.
   - ✅ Dismiss stale pull request approvals when new commits are pushed
+  - ❌ Require review from Code Owners: any teammate can approve (see [Collaborators](#6-collaborators--settings--collaborators-and-teams))
   - ✅ Require conversation resolution before merging
   - Allowed merge methods: **Squash**
 - ✅ Require code scanning results: tool **CodeQL**, security alerts **Medium or higher**, alerts **Errors**
@@ -102,7 +103,9 @@ Everything in a public repository can be read by anyone, forever: a secret pushe
 
 ## 6. Collaborators — Settings → Collaborators and teams
 
-Add every team member with the **Write** role. Admin access only for whoever maintains these settings. Then add each member to [`.github/CODEOWNERS`](../../.github/CODEOWNERS) for the areas they own.
+Add every team member with the **Write** role. Admin access only for whoever maintains these settings.
+
+Any teammate with write access can review and approve any pull request; nobody owns an area of the code. That is why the repository has no `CODEOWNERS` file and the rulesets leave _Require review from Code Owners_ off: GitHub requests no reviewer automatically, and the author asks a teammate.
 
 ## 7. Labels — Issues → Labels
 
