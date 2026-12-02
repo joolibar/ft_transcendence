@@ -73,12 +73,17 @@ For each feature, cover at least:
 
 ## Accessibility
 
-Miga aims at WCAG 2.1 AA. Two automatic checks run on every pull request:
+Miga aims at WCAG 2.1 AA. Accessibility is checked in layers, like the rest of the tests: many fast checks at the bottom that run all the time, and a few slow, thorough ones at the top. Each layer catches what the one below cannot.
 
-| Check               | Where it runs                  | What it catches                                                                                           |
-| ------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| ESLint (`jsx-a11y`) | `pnpm lint`, `Format and lint` | Mistakes visible in the JSX: images without `alt`, clicks without a keyboard equivalent, invalid ARIA     |
-| axe (in a web test) | `pnpm test`, `Tests`           | Problems in what is rendered: fields without a label, buttons without a name, wrong roles and ARIA values |
+| Layer              | Tool                                                                                  | When it runs                         | What it catches                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| 1. Editor          | axe Accessibility Linter (VS Code)                                                    | While you type                       | Mistakes in the JSX, underlined like a spelling error                                                          |
+| 2. Lint            | ESLint (`jsx-a11y`)                                                                   | `pnpm lint`, `Format and lint` check | The same kind of mistakes, enforced: images without `alt`, clicks without a keyboard equivalent, invalid ARIA  |
+| 3. Component tests | axe and Testing Library                                                               | `pnpm test`, `Tests` check           | What is rendered: fields without a label, buttons without a name, wrong roles; ARIA patterns that change state |
+| 4. Browser tests   | Playwright with axe ([#152](https://github.com/joolibar/ft_transcendence/issues/152)) | Planned, with the critical flows     | Colour contrast, keyboard navigation and focus across whole pages                                              |
+| 5. Manual          | Keyboard, VoiceOver or NVDA, zoom                                                     | Before a screen is done              | Whether the screen makes sense to a person: reading order, announcements, focus that is never lost             |
+
+Layers 2 and 3 block a pull request. Layer 1 gives the same feedback earlier, so the checks rarely surprise you.
 
 Every web test file checks its component with axe, in each state the user can see (loading, loaded, empty, error). Render it, wait for the state, then call the helper from [`frontend/src/test/axe.ts`](../../frontend/src/test/axe.ts):
 
@@ -97,6 +102,8 @@ it('has no accessibility problems while it shows errors', async () => {
 If it fails, the message lists each problem, a link that explains it and the HTML of the element. Fix the component; do not turn the rule off.
 
 Writing an accessible test helps too: query elements by role and label (`getByRole('button', { name: 'Send' })`, `getByLabelText('Email')`). If a test cannot find an element that way, a screen reader user cannot either.
+
+axe checks that the ARIA is valid at one moment; it does not check that it changes when it should. For an interactive pattern (menu, tabs, dialog, disclosure), test the change too: after the user acts, the state a screen reader announces is updated. For example, `useZodForm.test.tsx` checks that an invalid field gets `aria-invalid` and points to its error with `aria-describedby`; a menu test would check `aria-expanded` before and after a click, and that Escape closes it. The [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/patterns/) describe what each pattern must do.
 
 ### What the automatic checks cannot catch
 

@@ -5,6 +5,7 @@
     "prisma.prisma",
     "bradlc.vscode-tailwindcss",
     "editorconfig.editorconfig",
-    "vitest.explorer"
+    "vitest.explorer",
+    "deque-systems.vscode-axe-linter"
   ]
 }
