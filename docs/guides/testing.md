@@ -4,12 +4,14 @@ Every change that adds or modifies behaviour comes with tests. CI runs all of th
 
 ## Tools
 
-| Tool                                                                             | Used for                                                 |
-| -------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| [Vitest](https://vitest.dev/)                                                    | Test runner for every workspace                          |
-| Fastify `app.inject()`                                                           | Calling API routes without opening a real network port   |
-| [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) | Rendering React components and querying them like a user |
-| jsdom                                                                            | A simulated browser for web tests                        |
+| Tool                                                                             | Used for                                                  |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [Vitest](https://vitest.dev/)                                                    | Test runner for every workspace                           |
+| Fastify `app.inject()`                                                           | Calling API routes without opening a real network port    |
+| [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) | Rendering React components and querying them like a user  |
+| jsdom                                                                            | A simulated browser for web tests                         |
+| [axe-core](https://github.com/dequelabs/axe-core)                                | Checking the rendered web app for accessibility problems  |
+| [jsx-a11y](https://github.com/es-tooling/eslint-plugin-jsx-a11y-x) (ESLint)      | Catching accessibility mistakes in the JSX while you type |
 
 ## Running tests
 
@@ -47,11 +49,11 @@ Each workspace has its own `vitest.config.ts` (environment, setup). The root `vi
 
 ## What to test
 
-| Workspace  | Test                                                                                 | Example                                |
-| ---------- | ------------------------------------------------------------------------------------ | -------------------------------------- |
-| `shared`   | Every schema: valid input passes, each kind of invalid input fails                   | `health.test.ts`                       |
-| `backend`  | Every route: success, validation errors, auth errors, not found. Services with logic | `health.routes.test.ts`, `env.test.ts` |
-| `frontend` | What the user sees and does: rendering, interactions, loading and error states       | `App.test.tsx`                         |
+| Workspace  | Test                                                                                                                          | Example                                |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `shared`   | Every schema: valid input passes, each kind of invalid input fails                                                            | `health.test.ts`                       |
+| `backend`  | Every route: success, validation errors, auth errors, not found. Services with logic                                          | `health.routes.test.ts`, `env.test.ts` |
+| `frontend` | What the user sees and does: rendering, interactions, loading and error states, and the [accessibility check](#accessibility) | `App.test.tsx`                         |
 
 For each feature, cover at least:
 
@@ -68,6 +70,42 @@ For each feature, cover at least:
 - **Test behaviour, not implementation.** In the web app, query elements by role and visible text (`getByRole`, `findByText`), as a user would find them, not by CSS classes.
 - **Tests are independent.** Each one creates the data it needs and cleans up after itself; they must pass in any order.
 - **Mock only what you do not control.** Mock `fetch` in web tests; use the real database in API tests.
+
+## Accessibility
+
+Miga aims at WCAG 2.1 AA. Two automatic checks run on every pull request:
+
+| Check               | Where it runs                  | What it catches                                                                                           |
+| ------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| ESLint (`jsx-a11y`) | `pnpm lint`, `Format and lint` | Mistakes visible in the JSX: images without `alt`, clicks without a keyboard equivalent, invalid ARIA     |
+| axe (in a web test) | `pnpm test`, `Tests`           | Problems in what is rendered: fields without a label, buttons without a name, wrong roles and ARIA values |
+
+Every web test file checks its component with axe, in each state the user can see (loading, loaded, empty, error). Render it, wait for the state, then call the helper from [`frontend/src/test/axe.ts`](../../frontend/src/test/axe.ts):
+
+```tsx
+import { expectNoAccessibilityViolations } from '../test/axe';
+
+it('has no accessibility problems while it shows errors', async () => {
+  const { container } = render(<SignUpForm />);
+  click('Send');
+  await screen.findByText('validation.email.invalid');
+
+  await expectNoAccessibilityViolations(container);
+});
+```
+
+If it fails, the message lists each problem, a link that explains it and the HTML of the element. Fix the component; do not turn the rule off.
+
+Writing an accessible test helps too: query elements by role and label (`getByRole('button', { name: 'Send' })`, `getByLabelText('Email')`). If a test cannot find an element that way, a screen reader user cannot either.
+
+### What the automatic checks cannot catch
+
+Automatic tools find only part of the accessibility problems. The rest is checked by hand before a screen is done:
+
+- **Colour contrast.** jsdom does not paint, so axe cannot measure it and the rule is off in the tests. Contrast is guaranteed by the design tokens: every colour pair passes AA in light and dark mode in Figma, and components use only tokens.
+- **Keyboard.** Every action works with the keyboard alone (Tab, Shift+Tab, Enter, Space, Escape), the focus order follows the screen and the focus is always visible.
+- **Screen reader.** With VoiceOver (macOS) or NVDA (Windows), the page makes sense when it is read aloud: names, headings, announcements of errors and live updates.
+- **Zoom and text size.** At 200 % zoom nothing is cut off or overlaps.
 
 ## Coverage
 

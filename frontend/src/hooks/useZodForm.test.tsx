@@ -1,6 +1,7 @@
 import { signUpSchema, type FieldErrors } from '@miga/shared';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { expectNoAccessibilityViolations } from '../test/axe';
 import { useZodForm } from './useZodForm';
 
 type Handlers = {
@@ -102,6 +103,16 @@ describe('useZodForm', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input.getAttribute('aria-describedby')).toBe(error.id);
     expect(screen.getByLabelText('password')).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('has no accessibility problems while it shows errors', async () => {
+    const { container } = render(<SignUpForm />);
+    fill({ email: 'nope', password: 'short', displayName: 'Ana' });
+
+    click('Send');
+    await screen.findByText('validation.email.invalid');
+
+    await expectNoAccessibilityViolations(container);
   });
 
   it('updates the errors while typing once the form was submitted', async () => {

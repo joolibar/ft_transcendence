@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { expectNoAccessibilityViolations } from '../test/axe';
 import { App } from './App';
 
 function mockFetch(response: Response | Error) {
@@ -28,6 +29,25 @@ describe('App', () => {
 
     expect(await screen.findByText('API ok · base de datos up')).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/api/health');
+  });
+
+  it('has no accessibility problems while checking and once loaded', async () => {
+    mockFetch(jsonResponse({ status: 'ok', database: 'up', uptimeSeconds: 3 }));
+    const { container } = render(<App />);
+    await expectNoAccessibilityViolations(container);
+
+    await screen.findByText('API ok · base de datos up');
+
+    await expectNoAccessibilityViolations(container);
+  });
+
+  it('has no accessibility problems when the API cannot be reached', async () => {
+    mockFetch(new TypeError('Failed to fetch'));
+    const { container } = render(<App />);
+
+    await screen.findByText('No se puede conectar con el API');
+
+    await expectNoAccessibilityViolations(container);
   });
 
   it('shows an error when the API answers with an error status', async () => {

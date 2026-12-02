@@ -118,6 +118,14 @@ git push -u origin feature/44-my-change
 
 GitHub's push protection found a password, key or token in one of your commits. Remove it from the files (it belongs in `.env`, which is ignored), rewrite your local commits so the secret is not in any of them (`git commit --amend` for the last one), and push again. Never use the "allow" link to push it anyway: the repository is public.
 
+## A test fails with "Accessibility problems found by axe"
+
+The component renders something that assistive technology cannot use. The message lists each problem with its rule (for example `label` or `button-name`), a link that explains how to fix it, and the HTML of the element. Fix the component, not the test. See [accessibility](testing.md#accessibility) in the testing guide.
+
+## ESLint reports a `jsx-a11y-x/...` error
+
+The JSX has an accessibility mistake, such as an image without `alt` or a `div` with `onClick` and no keyboard support. The error links to the rule's page, which shows the accessible way to write it. Usually the answer is the right HTML element: a `<button>` instead of a clickable `<div>`.
+
 ## A PR check fails
 
 | Check                                                 | What to do                                                                                                                                                                                   |
