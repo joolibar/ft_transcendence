@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from './index';
+import { expectNoAccessibilityViolations } from '../test/axe';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 describe('LanguageSwitcher', () => {
@@ -12,6 +13,12 @@ describe('LanguageSwitcher', () => {
   it('shows the current language', () => {
     render(<LanguageSwitcher />);
     expect(screen.getByLabelText('Idioma')).toHaveValue('es');
+  });
+
+  it('has no accessibility problems', async () => {
+    const { container } = render(<LanguageSwitcher />);
+
+    await expectNoAccessibilityViolations(container);
   });
 
   it('changes and stores a valid language', () => {

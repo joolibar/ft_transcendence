@@ -179,6 +179,10 @@ The margin covers modules that might not be validated in the evaluation: if a co
 
 _Justification and implementation details for each module will be added as they are built._
 
+### Progress per module
+
+- **Complete accessibility compliance (WCAG 2.1 AA):** automatic checks on every pull request. ESLint rejects accessibility mistakes in the JSX, and every web test checks the rendered component with axe in each of its states. Colour contrast comes from design tokens that pass AA in light and dark mode. See [accessibility](docs/guides/testing.md#accessibility) in the testing guide. Built by joolibar.
+
 ## Individual Contributions
 
 _To be completed by each team member._

@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import globals from 'globals';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
@@ -53,5 +54,12 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
+  },
+  {
+    // Accessibility mistakes you can see in the JSX itself: images without
+    // `alt`, clicks without a keyboard equivalent, invalid ARIA. The rendered
+    // page is checked by axe in the web tests (docs/guides/testing.md).
+    ...jsxA11y.configs.strict,
+    files: ['frontend/src/**/*.tsx'],
   },
 );
