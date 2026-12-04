@@ -45,10 +45,11 @@ Two things watch the dependencies:
 
 When the vulnerable package is not ours but a dependency of a dependency, and its parent has not released a fix yet, force the patched version with an entry under `overrides` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml). Every entry needs a comment with the advisory and who uses the package, and must be removed once the parent depends on a fixed version. After adding one, check that the tools using that package still work (for example, that `pnpm lint` still reports errors in a file with a mistake).
 
-| Override      | Advisory                                                                 | Used by        | Remove when                                 |
-| ------------- | ------------------------------------------------------------------------ | -------------- | ------------------------------------------- |
-| `minimatch`   | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) | ESLint         | ESLint depends on `minimatch` 11            |
-| `cross-spawn` | [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) | ESLint, Prisma | Both depend on `cross-spawn` 7.1.0 or later |
+| Override      | Advisory                                                                                                                                                                                                                     | Used by        | Remove when                                   |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | --------------------------------------------- |
+| `minimatch`   | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw), [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) | ESLint         | ESLint depends on `minimatch` 11.0.8 or later |
+| `cross-spawn` | [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)                                                                                                                                                     | ESLint, Prisma | Both depend on `cross-spawn` 7.1.0 or later   |
+| `effect`      | [GHSA-7589-6fvf-x4pw](https://github.com/advisories/GHSA-7589-6fvf-x4pw)                                                                                                                                                     | Prisma         | Prisma depends on `effect` 3.22.1 or later    |
 
 ## Runtime versions
 
