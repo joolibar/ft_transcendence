@@ -16,7 +16,7 @@ engineStrict: true
 # vulnerability and whose parents have not updated yet. Remove each entry once
 # the parent package depends on a fixed version (see docs/guides/dependencies.md).
 overrides:
-  # GHSA-g3hv-75wg-m249, used only by ESLint. ESLint 10.14 still asks for ^10.
-  minimatch: '>=11.0.1 <12'
+  # GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4, used only by ESLint. ESLint 10.14 still asks for ^10; 11.0.8 fixes all three.
+  minimatch: '>=11.0.8 <12'
   # GHSA-ghv9-86vm-4v8m, used by ESLint and Prisma (@prisma/dev > foreground-child). Both accept ^7.0.6, so the lockfile stays on 7.0.6 without this.
   cross-spawn: '>=7.1.0 <8'
