@@ -49,6 +49,7 @@ When the vulnerable package is not ours but a dependency of a dependency, and it
 | ------------- | ------------------------------------------------------------------------ | -------------- | ------------------------------------------- |
 | `minimatch`   | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) | ESLint         | ESLint depends on `minimatch` 11            |
 | `cross-spawn` | [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) | ESLint, Prisma | Both depend on `cross-spawn` 7.1.0 or later |
+| `effect`      | [GHSA-7589-6fvf-x4pw](https://github.com/advisories/GHSA-7589-6fvf-x4pw) | Prisma         | Prisma depends on `effect` 3.22.1 or later  |
 
 ## Runtime versions
 

@@ -165,6 +165,7 @@ settings:
 overrides:
   minimatch: '>=11.0.1 <12'
   cross-spawn: '>=7.1.0 <8'
+  effect: '>=3.22.1 <4'
 
 importers:
 
