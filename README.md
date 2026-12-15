@@ -28,7 +28,7 @@ Saved restaurants usually end up scattered across notes, chats and maps, and whe
 | Docker Engine  | 24+           | Running the project (required) |
 | Docker Compose | v2, 2.20+     | Running the project (required) |
 | GNU Make       | any           | Running the project (required) |
-| Node.js        | 24.22.2 exact | Local development only         |
+| Node.js        | 26.15.0 exact | Local development only         |
 | pnpm           | 12.9.1 exact  | Local development only         |
 
 On Linux, the 42 campus computers or Windows (WSL2), see the [setup guide](docs/guides/setup.md).

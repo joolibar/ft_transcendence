@@ -53,11 +53,11 @@ When the vulnerable package is not ours but a dependency of a dependency, and it
 
 ## Runtime versions
 
-Node, pnpm, PostgreSQL and nginx are pinned to **exact** versions, so every computer, the CI and the evaluation run the same thing. A tag like `node:24` moves every time a new release comes out: two people building a week apart would get different versions, and the bugs that causes look like "it works on my machine".
+Node, pnpm, PostgreSQL and nginx are pinned to **exact** versions, so every computer, the CI and the evaluation run the same thing. A tag like `node:26` moves every time a new release comes out: two people building a week apart would get different versions, and the bugs that causes look like "it works on my machine".
 
 | What       | Version   | Where it is pinned                                                                                 |
 | ---------- | --------- | -------------------------------------------------------------------------------------------------- |
-| Node       | `24.22.2` | `.nvmrc`, `engines` in `package.json`, `FROM` in `backend/Dockerfile` and `infra/nginx/Dockerfile` |
+| Node       | `26.15.0` | `.nvmrc`, `engines` in `package.json`, `FROM` in `backend/Dockerfile` and `infra/nginx/Dockerfile` |
 | pnpm       | `12.9.1`  | `packageManager` in `package.json`, `npm install --global` in both Dockerfiles                     |
 | PostgreSQL | `17.11`   | `docker-compose.yml` and the `Tests` job in `.github/workflows/ci.yml`                             |
 | nginx      | `1.29.8`  | `FROM` in `infra/nginx/Dockerfile`                                                                 |

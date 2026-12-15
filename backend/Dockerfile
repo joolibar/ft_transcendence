@@ -1,6 +1,6 @@
 # Build context: repository root (see docker-compose.yml).
 
-FROM node:24.22.2-trixie-slim AS build
+FROM node:26.15.0-trixie-slim AS build
 RUN npm install --global pnpm@12.9.1
 WORKDIR /app
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
@@ -12,7 +12,7 @@ COPY backend backend
 RUN pnpm --filter @miga/backend... build \
  && pnpm --filter @miga/backend deploy --prod /out
 
-FROM node:24.22.2-trixie-slim AS runtime
+FROM node:26.15.0-trixie-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /out .

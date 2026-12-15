@@ -2,6 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-02
+- **Updated:** 2026-12-15: Node.js 24 → 26, the active LTS since October 2026 (#205).
 
 ## Context
 
@@ -13,7 +14,7 @@ The subject requires a frontend, a backend and a database, HTTPS for every conne
 | ---------- | ----------------------------------- |
 | Language   | TypeScript everywhere               |
 | Frontend   | React, Vite, Tailwind CSS           |
-| Backend    | Fastify on Node.js 24               |
+| Backend    | Fastify on Node.js 26               |
 | Database   | PostgreSQL, accessed through Prisma |
 | Validation | Zod schemas in `shared`             |
 | Real-time  | Socket.io                           |
