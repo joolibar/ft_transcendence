@@ -2,6 +2,7 @@
   "app": {
     "tagline": "Desa, valora i tria llocs per menjar i beure amb les teves amistats.",
     "apiChecking": "Comprovant l’API…",
+    "apiEmpty": "L’API no ha retornat dades",
     "apiUnreachable": "No es pot connectar amb l’API",
     "apiStatus": "API {{status}} · base de dades {{database}}",
     "welcome_neutral": "Et donem la benvinguda",
