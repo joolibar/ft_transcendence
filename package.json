@@ -17,6 +17,8 @@
     "test:coverage": "pnpm generate && vitest run --coverage",
     "lint": "pnpm generate && eslint .",
     "typecheck": "pnpm --filter @miga/shared build && pnpm --recursive typecheck",
+    "tokens": "pnpm --filter @miga/frontend tokens",
+    "tokens:check": "pnpm --filter @miga/frontend tokens:check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "hooks:install": "git config core.hooksPath .githooks"
