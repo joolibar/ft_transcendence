@@ -31,6 +31,14 @@ describe('App', () => {
     expect(fetchSpy).toHaveBeenCalledWith('/api/health');
   });
 
+  it('shows an empty state when the API returns no data', async () => {
+    mockFetch(new Response(null, { status: 204 }));
+    const { container } = render(<App />);
+
+    expect(await screen.findByText('El API no ha devuelto datos')).toBeInTheDocument();
+    await expectNoAccessibilityViolations(container);
+  });
+
   it('has no accessibility problems while checking and once loaded', async () => {
     mockFetch(jsonResponse({ status: 'ok', database: 'up', uptimeSeconds: 3 }));
     const { container } = render(<App />);

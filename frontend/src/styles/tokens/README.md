@@ -61,3 +61,18 @@ The designer does this every time a variable or style changes in Figma.
 
 `tokens.json` is in `.prettierignore` so that it stays exactly as the script writes it, and the
 diff of an export never mixes real changes with formatting.
+
+## Build and review
+
+Run `pnpm tokens` from the repository root after exporting. It uses Style Dictionary to
+generate [`tokens.css`](./tokens.css), which contains the CSS custom properties, semantic
+Light/Dark and system-theme overrides, responsive type, and the Tailwind 4 `@theme inline`
+block. Commit both `tokens.json` and `tokens.css`.
+
+The designer exports from Figma and opens the pull request. The developer reviews the JSON
+diff, runs `pnpm tokens:check` and `pnpm lint`, and confirms that the generated CSS is
+committed unchanged. Components use semantic tokens such as `--color-text-primary`; they do
+not use primitives or hard-coded colours.
+
+Fraunces and Figtree are bundled from Fontsource packages into the app's own assets. The CSP
+allows `font-src 'self'`, so no external font service is needed.

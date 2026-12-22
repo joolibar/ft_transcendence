@@ -8,7 +8,14 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['{backend,frontend,shared}/src/**'],
-      exclude: ['**/*.test.{ts,tsx}', '**/src/generated/**', '**/main.tsx', '**/server.ts'],
+      exclude: [
+        '**/*.test.{ts,tsx}',
+        '**/*.md',
+        'frontend/src/styles/tokens/tokens.json',
+        '**/src/generated/**',
+        '**/main.tsx',
+        '**/server.ts',
+      ],
       reporter: ['text', 'html'],
       // The CI fails if coverage drops below these percentages. Raise them as
       // the project grows; never lower them to make a PR pass.
