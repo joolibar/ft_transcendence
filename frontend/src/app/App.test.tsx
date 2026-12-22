@@ -12,10 +12,7 @@ function mockFetch(response: Response | Error) {
 }
 
 const jsonResponse = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 describe('App', () => {
   it('shows the product name and a checking state while waiting', () => {
@@ -27,9 +24,7 @@ describe('App', () => {
   });
 
   it('shows the API and database state when the health check succeeds', async () => {
-    const fetchSpy = mockFetch(
-      jsonResponse({ status: 'ok', database: 'up', uptimeSeconds: 3 }),
-    );
+    const fetchSpy = mockFetch(jsonResponse({ status: 'ok', database: 'up', uptimeSeconds: 3 }));
     render(<App />);
 
     expect(await screen.findByText('API ok · base de datos up')).toBeInTheDocument();
@@ -59,26 +54,20 @@ describe('App', () => {
     mockFetch(jsonResponse({ message: 'Bad gateway' }, 502));
     render(<App />);
 
-    expect(
-      await screen.findByText('No se puede conectar con el API'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('No se puede conectar con el API')).toBeInTheDocument();
   });
 
   it('shows an error when the response does not match the expected shape', async () => {
     mockFetch(jsonResponse({ unexpected: true }));
     render(<App />);
 
-    expect(
-      await screen.findByText('No se puede conectar con el API'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('No se puede conectar con el API')).toBeInTheDocument();
   });
 
   it('shows an error when the API cannot be reached', async () => {
     mockFetch(new TypeError('Failed to fetch'));
     render(<App />);
 
-    expect(
-      await screen.findByText('No se puede conectar con el API'),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('No se puede conectar con el API')).toBeInTheDocument();
   });
 });
