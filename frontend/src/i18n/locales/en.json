@@ -2,7 +2,6 @@
   "app": {
     "tagline": "Save, rate and choose places to eat and drink with your friends.",
     "apiChecking": "Checking API…",
-    "apiEmpty": "The API returned no data",
     "apiUnreachable": "API unreachable",
     "apiStatus": "API {{status}} · database {{database}}",
     "welcome_neutral": "Welcome",

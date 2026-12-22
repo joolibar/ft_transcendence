@@ -64,9 +64,8 @@ export default tseslint.config(
     files: ['frontend/src/**/*.tsx'],
   },
   {
-    // Components use semantic tokens, never literal colours. This also catches
-    // colour values in the component's data and test fixtures.
-    files: ['frontend/src/components/**/*.{ts,tsx}'],
+    // App code uses semantic tokens, never literal colours.
+    files: ['frontend/src/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-syntax': [
         'error',

@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+/* eslint-disable no-restricted-syntax -- This test verifies generated literal token values. */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +26,9 @@ describe('design tokens', () => {
     expect(css).not.toContain('[object Object]');
     expect(css).toContain("html[data-theme='dark']");
     expect(css).toContain('@media (prefers-color-scheme: dark)');
-    expect(css).toContain('@media (min-width: 768px)');
+    expect(css).toContain('@media (min-width: 1024px)');
+    expect(css).toContain('--default-font-family: var(--font-body);');
+    expect(css).toContain('--font-sans: var(--font-body);');
     expect(css).toContain('@theme inline');
   });
 
