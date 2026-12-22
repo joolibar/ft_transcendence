@@ -12,7 +12,10 @@ function mockFetch(response: Response | Error) {
 }
 
 const jsonResponse = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
 
 describe('App', () => {
   it('shows the product name and a checking state while waiting', () => {
