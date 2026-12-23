@@ -27,7 +27,7 @@ define BANNER
 $(call WORDMARK,$(C_PINK))
 $(C_PINK)│$(C_RESET)                      $(C_BOLD)Decide where to eat, together$(C_RESET)                       $(C_PINK)│
 $(C_PINK)│$(C_RESET)           $(C_GRAY)carlopez • joolibar • lbellmas • mcullell • shimi-be$(C_RESET)           $(C_PINK)│
-$(C_PINK)│$(C_RESET)                  $(C_GRAY)ft_transcendence • 42 Barcelona • 2026$(C_RESET)                  $(C_PINK)│
+$(C_PINK)│$(C_RESET)                  $(C_GRAY)ft_transcendence • 42 Barcelona • 2027$(C_RESET)                  $(C_PINK)│
 $(C_PINK)╰──────────────────────────────────────────────────────────────────────────╯$(C_RESET)
 endef
 export BANNER
