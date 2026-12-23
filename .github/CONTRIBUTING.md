@@ -29,9 +29,10 @@ On Linux, the 42 campus computers or Windows, read the [setup guide](../docs/gui
 ### Day-to-day development (hot reload)
 
 ```bash
-make db    # only the database, on localhost:5432
-pnpm dev   # API on :3000, web on http://localhost:5173
+make dev   # database on :5432, API on :3000, web on http://localhost:5173
 ```
+
+It is the same as `make db` followed by `pnpm dev`.
 
 Use **pnpm only**. Do not run `npm install` or `yarn`: mixing package managers breaks the lockfile.
 

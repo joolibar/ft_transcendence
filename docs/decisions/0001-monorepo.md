@@ -15,7 +15,7 @@ Use a single repository (monorepo) managed with **pnpm workspaces**:
 
 - `apps/` — things that run: `web` (React) and `api` (Fastify).
 - `packages/` — code shared between apps: `shared` (types and validation schemas).
-- `infra/` — infrastructure that belongs to no single app (nginx).
+- `infra/` — infrastructure that belongs to no single app (nginx, the Makefile parts).
 - `docs/` — documentation and these decisions.
 
 ## Consequences

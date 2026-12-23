@@ -43,15 +43,19 @@ The first run creates `.env` from `.env.example`. Change its passwords and secre
 
 Open **https://localhost:8443**. The certificate is self-signed, so the browser shows a warning the first time; accept it to continue.
 
-| Command      | What it does                                             |
-| ------------ | -------------------------------------------------------- |
-| `make`       | Build and start every service                            |
-| `make down`  | Stop every service (data is kept)                        |
-| `make re`    | Restart everything from a fresh build                    |
-| `make logs`  | Follow the logs                                          |
-| `make ps`    | Show the state of every service                          |
-| `make clean` | Stop everything and delete the database and local images |
-| `make db`    | Start only the database, for local development           |
+| Command        | What it does                                                         |
+| -------------- | -------------------------------------------------------------------- |
+| `make`         | Build and start every service                                        |
+| `make down`    | Stop every service (data is kept)                                    |
+| `make re`      | Restart everything from a fresh build                                |
+| `make ps`      | Show the state of every service                                      |
+| `make logs`    | Follow the logs (`make logs service=api` for one service)            |
+| `make install` | Install the dependencies                                             |
+| `make dev`     | Start the database, the API and the web with hot reload              |
+| `make db`      | Start only the database, for local development                       |
+| `make check`   | Run the same code checks as CI                                       |
+| `make clean`   | Delete the containers, database, certificates and images; asks first |
+| `make help`    | List every command                                                   |
 
 ### Environment variables
 
@@ -67,7 +71,7 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for hot-reload development, branc
 backend/     API server: Fastify, Prisma, PostgreSQL
 frontend/    Web app: React, Vite, Tailwind CSS
 shared/      Zod schemas and types used by both
-infra/       nginx: HTTPS and reverse proxy
+infra/       nginx (HTTPS and reverse proxy) and the Makefile parts
 docs/        Architecture, guides and decision records
 .github/     CI, templates, contributing and security policy
 .vscode/     Shared editor settings
