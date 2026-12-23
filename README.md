@@ -71,7 +71,7 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for hot-reload development, branc
 backend/     API server: Fastify, Prisma, PostgreSQL
 frontend/    Web app: React, Vite, Tailwind CSS
 shared/      Zod schemas and types used by both
-infra/       nginx: HTTPS and reverse proxy
+infra/       nginx (HTTPS and reverse proxy) and the Makefile parts
 docs/        Architecture, guides and decision records
 .github/     CI, templates, contributing and security policy
 .vscode/     Shared editor settings

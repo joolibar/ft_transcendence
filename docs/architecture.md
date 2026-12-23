@@ -81,7 +81,9 @@ frontend/                 Web app (React + Vite)
     test/                 Test setup shared by every frontend test
 shared/
   src/<domain>.ts         Zod schemas and types used by the backend and the frontend
-infra/nginx/              HTTPS reverse proxy and the image that serves the frontend
+infra/
+  nginx/                  HTTPS reverse proxy and the image that serves the frontend
+  make/                   What the Makefile includes: colours, messages, banners and the help list
 docs/                     This documentation
 .github/                  CI workflows, templates, CONTRIBUTING, SECURITY and commit rules
 .githooks/                The optional commit-msg hook (`pnpm hooks:install`)
