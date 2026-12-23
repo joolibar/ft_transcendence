@@ -40,7 +40,7 @@ include $(MK_DIR)/messages.mk
 include $(MK_DIR)/banners.mk
 
 # One colour per section in make help
-HELP_COLORS     = $(C_BRAND) $(C_GREEN) $(C_YELLOW) $(C_BLUE)
+HELP_COLORS     = $(C_PINK) $(C_BLUE) $(C_YELLOW) $(C_GREEN)
 
 ################################################################################
 #                                     APP                                      #
@@ -126,7 +126,7 @@ clean: docker-check ## Delete the containers, database, certificates and images
 ##@ Help
 
 help: banner ## Show this list
-	@printf '%b\n' "\n  Usage  $(C_BOLD)make$(C_RESET) $(C_BRAND)<command>$(C_RESET)" | $(PAINT)
+	@printf '%b\n' "\n  Usage  $(C_BOLD)make$(C_RESET) $(C_PINK)<command>$(C_RESET)" | $(PAINT)
 	@awk -v colours='$(HELP_COLORS)' -v bold='$(C_BOLD)' -v reset='$(C_RESET)' \
 		-f $(MK_DIR)/help.awk $(firstword $(MAKEFILE_LIST)) | $(PAINT)
 	@echo
