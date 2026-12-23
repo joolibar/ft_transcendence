@@ -12,11 +12,33 @@ const isCheck = process.argv.includes('--check');
 
 const CSS_FORMAT = 'miga/css';
 
+// Figma stores only the typeface name. The fallbacks for when the font file does
+// not load are added here, because an export overwrites tokens.json.
+const FONT_FALLBACKS = {
+  Figtree: 'system-ui, sans-serif',
+  Fraunces: 'Georgia, serif',
+};
+
+function withFontFallback(family) {
+  const fallback = FONT_FALLBACKS[family];
+  if (!fallback) {
+    throw new Error(`No fallback fonts for "${family}". Add them to FONT_FALLBACKS.`);
+  }
+  return `${family}, ${fallback}`;
+}
+
 StyleDictionary.registerTransform({
   name: 'figma/opacity-percentage',
   type: 'value',
   filter: (token) => token.$type === 'number' && token.path[0] === 'opacity',
   transform: (token) => Number(token.$value) / 100,
+});
+
+StyleDictionary.registerTransform({
+  name: 'miga/font-fallback',
+  type: 'value',
+  filter: (token) => token.$type === 'fontFamily',
+  transform: (token) => withFontFallback(token.$value),
 });
 
 StyleDictionary.registerTransformGroup({
@@ -27,7 +49,7 @@ StyleDictionary.registerTransformGroup({
     'figma/opacity-percentage',
     'color/css',
     'size/px',
-    'fontFamily/css',
+    'miga/font-fallback',
     'cubicBezier/css',
     'time/seconds',
     'shadow/css/shorthand',
@@ -82,7 +104,9 @@ function modeValue(token, mode, dictionary) {
   const modes = token.$extensions?.['com.figma']?.modes;
   if (!modes || !(mode in modes)) return undefined;
   const value = resolveValue(modes[mode], dictionary);
-  return token.$type === 'color' ? formatColor(value) : formatValue(value);
+  if (token.$type === 'color') return formatColor(value);
+  if (token.$type === 'fontFamily') return withFontFallback(value);
+  return formatValue(value);
 }
 
 function declarations(tokens, dictionary, format = (token) => formatValue(token.$value)) {

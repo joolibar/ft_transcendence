@@ -18,9 +18,7 @@ export function App() {
         return response.json();
       })
       .then((data: unknown) => {
-        if (data !== null) {
-          setHealth(healthResponseSchema.parse(data));
-        }
+        setHealth(healthResponseSchema.parse(data));
       })
       .catch(() => {
         setFailed(true);

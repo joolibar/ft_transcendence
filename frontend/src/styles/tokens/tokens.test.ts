@@ -29,6 +29,8 @@ describe('design tokens', () => {
     expect(css).toContain('@media (min-width: 1024px)');
     expect(css).toContain('--default-font-family: var(--font-body);');
     expect(css).toContain('--font-sans: var(--font-body);');
+    expect(css).toContain('--font-family-body: Figtree, system-ui, sans-serif;');
+    expect(css).toContain('--font-family-display: Fraunces, Georgia, serif;');
     expect(css).toContain('@theme inline');
   });
 
