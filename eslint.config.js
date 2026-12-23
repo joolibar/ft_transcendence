@@ -16,7 +16,7 @@ export default tseslint.config(
       parserOptions: {
         projectService: {
           // Root config files are not part of any workspace tsconfig.
-          allowDefaultProject: ['*.js', '*.ts'],
+          allowDefaultProject: ['*.js', '*.ts', 'frontend/scripts/*.mjs'],
         },
         tsconfigRootDir: import.meta.dirname,
       },
@@ -24,7 +24,7 @@ export default tseslint.config(
   },
   {
     // Plain JavaScript has no types to check.
-    files: ['**/*.{js,cjs}'],
+    files: ['**/*.{js,cjs,mjs}'],
     ...tseslint.configs.disableTypeChecked,
   },
   {
@@ -33,6 +33,7 @@ export default tseslint.config(
       'shared/**/*.ts',
       '*.js',
       '{backend,frontend,shared}/*.ts',
+      'frontend/scripts/*.mjs',
       '.github/**/*.{js,cjs}',
     ],
     languageOptions: { globals: globals.node },
@@ -61,5 +62,19 @@ export default tseslint.config(
     // page is checked by axe in the web tests (docs/guides/testing.md).
     ...jsxA11y.configs.strict,
     files: ['frontend/src/**/*.tsx'],
+  },
+  {
+    // App code uses semantic tokens, never literal colours.
+    files: ['frontend/src/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'Literal[value=/#[0-9a-fA-F]{3,8}\\b|\\b(?:rgb|hsl)a?\\s*\\(/], TemplateElement[value.raw=/#[0-9a-fA-F]{3,8}\\b|\\b(?:rgb|hsl)a?\\s*\\(/]',
+          message: 'Use a semantic design token instead of a hard-coded colour.',
+        },
+      ],
+    },
   },
 );

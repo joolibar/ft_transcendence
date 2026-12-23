@@ -8,9 +8,13 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
     "@miga/shared": "workspace:*",
     "i18next": "^27.2.10",
     "react": "19.3.1",
@@ -28,6 +32,7 @@
     "@vitejs/plugin-react": "6.1.2",
     "axe-core": "4.14.1",
     "jsdom": "30.1.3",
+    "style-dictionary": "^5.8.0",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "vite": "8.3.5"

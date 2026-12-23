@@ -128,6 +128,7 @@ _To be completed as features are implemented, with the team member(s) responsibl
 | Feature          | Description                                                                                                                                                                                                                                                              | Team member(s) |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
 | Input validation | One Zod schema in `shared/` validates each form in the web app and each API request. The API answers invalid input with a consistent 400. Forms show the error next to the field with `aria-invalid` and `aria-describedby`. See [the guide](docs/guides/validation.md). | carlopezc      |
+| Design tokens    | One DTCG JSON from Figma generates semantic CSS variables and Tailwind 4 theme tokens, including light/dark mode, responsive type, opacity and shadows.                                                                                                                  | mcullell       |
 
 ## Modules
 
@@ -182,6 +183,7 @@ _Justification and implementation details for each module will be added as they 
 ### Progress per module
 
 - **Complete accessibility compliance (WCAG 2.1 AA):** automatic checks on every pull request. ESLint rejects accessibility mistakes in the JSX, and every web test checks the rendered component with axe in each of its states. Colour contrast comes from design tokens that pass AA in light and dark mode. See [accessibility](docs/guides/testing.md#accessibility) in the testing guide. Built by joolibar.
+- **Custom-made design system with reusable components:** Figma DTCG tokens generate CSS custom properties and the Tailwind 4 theme, with semantic light/dark mode, responsive type, shadows and opacity. Components use semantic tokens and a lint rule rejects hard-coded colours. Built by mcullell.
 
 ## Individual Contributions
 

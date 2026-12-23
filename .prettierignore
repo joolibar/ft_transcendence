@@ -6,3 +6,4 @@ backend/src/generated
 
 # Written by frontend/scripts/export-figma-tokens.js; kept exactly as exported (ADR 0015)
 frontend/src/styles/tokens/tokens.json
+frontend/src/styles/tokens/tokens.css
