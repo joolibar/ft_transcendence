@@ -104,6 +104,8 @@ pnpm test:coverage                   # every test, and the 80 % coverage minimum
 pnpm build                           # backend and frontend compile
 ```
 
+`make check` starts the database and runs them all in one go. It checks the formatting but does not fix it.
+
 | Local command        | CI check it matches                                                |
 | -------------------- | ------------------------------------------------------------------ |
 | `pnpm format:check`  | `Format and lint`                                                  |
