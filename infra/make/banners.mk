@@ -5,23 +5,22 @@
 # `make banner` and `make dev-banner` print them. The frame is 76 columns wide:
 # keep every line the same length when you change a text.
 
-# The top of every banner: the Miga logo, with the crumb on the i, and a line
-# with the four main colours. $(1) is the colour of the frame.
+# The top of every banner, down to the line. $(1) is the colour of the frame.
 define WORDMARK
 $(1)╭──────────────────────────────────────────────────────────────────────────╮
 $(1)│                                                                          │
-$(1)│$(C_RESET)                              $(C_PINK)▗▟██▙▖                                      $(1)│
-$(1)│$(C_RESET)                              $(C_PINK)██▛███                                      $(1)│
-$(1)│$(C_RESET)                              $(C_PINK)▝▜██▛▘                                      $(1)│
-$(1)│$(C_RESET)             $(C_BOLD)▗▟█████▄▄█████▙▖   ▗▟█   ▗▟████████   ▗▟████████$(C_RESET)             $(1)│
-$(1)│$(C_RESET)             $(C_BOLD)████▛▜████▛▜████  ▟███  ▟███▛▀▜████  ▟███▛▀▜████$(C_RESET)             $(1)│
-$(1)│$(C_RESET)             $(C_BOLD)████  ████  ████  ████  ███▌  ▐████  ███▌  ▐████$(C_RESET)             $(1)│
-$(1)│$(C_RESET)             $(C_BOLD)████  ████  ████  ████  ▜███▙▄▟████  ▜███▙▄▟████$(C_RESET)             $(1)│
-$(1)│$(C_RESET)             $(C_BOLD)▜██▛  ▜██▛  ▜██▛  ▜██▛   ▝▜████████   ▝▜████████$(C_RESET)             $(1)│
-$(1)│$(C_RESET)             $(C_BOLD)                          ▄▄▄▄▟████             $(C_RESET)             $(1)│
-$(1)│$(C_RESET)             $(C_BOLD)                          ▜██████▛▘             $(C_RESET)             $(1)│
+$(1)│$(C_RESET)                               $(C_PINK)██╗                                        $(1)│
+$(1)│$(C_RESET)                               $(C_PINK)╚═╝                                        $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)█████████╗   ██╗   ███████╗   ██████╗ $(C_RESET)                  $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)██╔═██╔═██╗  ██║  ██╔═══██║   ╚════██╗$(C_RESET)                  $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)██║ ██║ ██║  ██║  ██║   ██║   ███████║$(C_RESET)                  $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)██║ ██║ ██║  ██║  ██║   ██║  ██╔═══██║$(C_RESET)                  $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)██║ ██║ ██║  ██║  ╚███████║  ╚███████║$(C_RESET)                  $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)╚═╝ ╚═╝ ╚═╝  ╚═╝   ╚════██║   ╚══════╝$(C_RESET)                  $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)                   ██████╔╝           $(C_RESET)                  $(1)│
+$(1)│$(C_RESET)                  $(C_BOLD)                   ╚═════╝            $(C_RESET)                  $(1)│
 $(1)│                                                                          │
-$(1)├$(C_PINK)━━━━━━━━━━━━━━━━━━$(C_BLUE)━━━━━━━━━━━━━━━━━━━$(C_GREEN)━━━━━━━━━━━━━━━━━━━$(C_YELLOW)━━━━━━━━━━━━━━━━━━$(1)┤
+$(1)├──────────────────────────────────────────────────────────────────────────┤
 endef
 
 define BANNER
