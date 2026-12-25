@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-export const PASSWORD_MIN_LENGTH = 8;
+// Length is the only password rule: no digits, capitals or symbols required (DP-037).
+export const PASSWORD_MIN_LENGTH = 10;
 export const PASSWORD_MAX_LENGTH = 128;
 export const DISPLAY_NAME_MIN_LENGTH = 2;
 export const DISPLAY_NAME_MAX_LENGTH = 30;

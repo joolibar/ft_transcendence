@@ -45,10 +45,16 @@ describe('signUpSchema', () => {
     expect(errorsFor({ ...validInput, email }).email).toContain('validation.email.too_long');
   });
 
-  it('rejects a password shorter than 8 characters', () => {
-    expect(errorsFor({ ...validInput, password: '1234567' }).password).toEqual([
+  it('rejects a password shorter than 10 characters', () => {
+    expect(errorsFor({ ...validInput, password: 'a'.repeat(9) }).password).toEqual([
       'validation.password.too_short',
     ]);
+  });
+
+  it('accepts a password of 10 characters without digits, capitals or symbols', () => {
+    const password = 'a'.repeat(10);
+
+    expect(signUpSchema.parse({ ...validInput, password }).password).toBe(password);
   });
 
   it('rejects a password longer than 128 characters', () => {
